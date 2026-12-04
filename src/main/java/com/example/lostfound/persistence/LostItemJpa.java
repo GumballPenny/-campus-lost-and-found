@@ -6,6 +6,7 @@ import com.example.lostfound.domain.LostItem;
 import com.example.lostfound.domain.LostItemRepository;
 import com.example.lostfound.domain.LostItemStatus;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.LockModeType;
 import org.springframework.stereotype.Repository;
 
 import java.util.Optional;
@@ -48,7 +49,15 @@ public class LostItemJpa implements LostItemRepository {
 
     @Override
     public Optional<LostItem> findById(LostItemId id) {
-        LostItemEntity entity = entityManager.find(LostItemEntity.class, id.value());
+        return toDomain(entityManager.find(LostItemEntity.class, id.value()));
+    }
+
+    @Override
+    public Optional<LostItem> findByIdForUpdate(LostItemId id) {
+        return toDomain(entityManager.find(LostItemEntity.class, id.value(), LockModeType.PESSIMISTIC_WRITE));
+    }
+
+    private Optional<LostItem> toDomain(LostItemEntity entity) {
         if (entity == null) {
             return Optional.empty();
         }

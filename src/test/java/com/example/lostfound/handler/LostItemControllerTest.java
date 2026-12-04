@@ -1,6 +1,7 @@
 package com.example.lostfound.handler;
 
 import com.example.lostfound.config.LostItemUseCase;
+import com.example.lostfound.config.CorrelationFilter;
 import com.example.lostfound.domain.DuplicateLostItem;
 import com.example.lostfound.domain.LostItem;
 import com.example.lostfound.domain.LostItemId;
@@ -36,7 +37,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @WebMvcTest(LostItemController.class)
 @ContextConfiguration(classes = {LostItemController.class, ApiExceptionHandler.class})
-@Import({SecurityConfiguration.class, SecurityErrors.class})
+@Import({CorrelationFilter.class, SecurityConfiguration.class, SecurityErrors.class})
 class LostItemControllerTest {
     @MockitoBean
     private JwtDecoder decoder;
@@ -54,11 +55,13 @@ class LostItemControllerTest {
 
         mvc.perform(post("/api/v1/lost-items")
                         .with(jwt().authorities(new SimpleGrantedAuthority("ROLE_FINDER")))
+                        .header("X-Correlation-Id", "campus-create")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {"businessKey":"LF-WEB-1","title":"Black phone"}
                                 """))
                 .andExpect(status().isCreated())
+                .andExpect(header().string("X-Correlation-Id", "campus-create"))
                 .andExpect(header().string("Location", org.hamcrest.Matchers.endsWith("/" + ID)))
                 .andExpect(jsonPath("$.id").value(ID.toString()))
                 .andExpect(jsonPath("$.businessKey").value("LF-WEB-1"))
@@ -75,6 +78,7 @@ class LostItemControllerTest {
                                 {"businessKey":"LF-WEB-1","title":"   "}
                                 """))
                 .andExpect(status().isBadRequest())
+                .andExpect(header().string("X-Correlation-Id", "demo-correlation"))
                 .andExpect(jsonPath("$.code").value("VALIDATION"))
                 .andExpect(jsonPath("$.message").value(org.hamcrest.Matchers.containsString("title")))
                 .andExpect(jsonPath("$.correlationId").value("demo-correlation"));

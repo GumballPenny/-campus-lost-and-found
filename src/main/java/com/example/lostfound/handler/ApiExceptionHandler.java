@@ -1,8 +1,10 @@
 package com.example.lostfound.handler;
 
+import com.example.lostfound.config.CorrelationFilter;
+import com.example.lostfound.domain.DownstreamRejected;
+import com.example.lostfound.domain.DownstreamUnavailable;
 import com.example.lostfound.domain.DuplicateLostItem;
 import com.example.lostfound.domain.LostItemNotFound;
-import jakarta.servlet.http.HttpServletRequest;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
@@ -16,7 +18,6 @@ import org.springframework.web.method.annotation.MethodArgumentTypeMismatchExcep
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 import java.util.Map;
-import java.util.UUID;
 
 @RestControllerAdvice
 public class ApiExceptionHandler {
@@ -27,80 +28,83 @@ public class ApiExceptionHandler {
     );
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    ResponseEntity<ApiError> validation(MethodArgumentNotValidException exception, HttpServletRequest request) {
+    ResponseEntity<ApiError> validation(MethodArgumentNotValidException exception) {
         String message = exception.getBindingResult().getFieldErrors().stream()
                 .findFirst()
                 .map(error -> FIELD_NAMES.getOrDefault(error.getField(), error.getField())
                         + " " + error.getDefaultMessage())
                 .orElse("request is invalid");
-        return error(HttpStatus.BAD_REQUEST, "VALIDATION", message, request);
+        return error(HttpStatus.BAD_REQUEST, "VALIDATION", message);
     }
 
     @ExceptionHandler(LostItemNotFound.class)
-    ResponseEntity<ApiError> notFound(LostItemNotFound exception, HttpServletRequest request) {
-        return error(HttpStatus.NOT_FOUND, "NOT_FOUND", "lost item not found", request);
+    ResponseEntity<ApiError> notFound() {
+        return error(HttpStatus.NOT_FOUND, "NOT_FOUND", "lost item not found");
     }
 
     @ExceptionHandler(DuplicateLostItem.class)
-    ResponseEntity<ApiError> duplicate(DuplicateLostItem exception, HttpServletRequest request) {
-        return error(HttpStatus.CONFLICT, "DUPLICATE", "business key already exists", request);
+    ResponseEntity<ApiError> duplicate() {
+        return error(HttpStatus.CONFLICT, "DUPLICATE", "business key already exists");
     }
 
     @ExceptionHandler(MethodArgumentTypeMismatchException.class)
-    ResponseEntity<ApiError> invalidId(MethodArgumentTypeMismatchException exception, HttpServletRequest request) {
-        return error(HttpStatus.BAD_REQUEST, "VALIDATION", "id must be a UUID", request);
+    ResponseEntity<ApiError> invalidId() {
+        return error(HttpStatus.BAD_REQUEST, "VALIDATION", "id must be a UUID");
     }
 
     @ExceptionHandler(HttpMessageNotReadableException.class)
-    ResponseEntity<ApiError> invalidJson(HttpMessageNotReadableException exception, HttpServletRequest request) {
-        return error(HttpStatus.BAD_REQUEST, "VALIDATION", "body must be JSON", request);
+    ResponseEntity<ApiError> invalidJson() {
+        return error(HttpStatus.BAD_REQUEST, "VALIDATION", "body must be JSON");
     }
 
     @ExceptionHandler(HttpMediaTypeNotSupportedException.class)
-    ResponseEntity<ApiError> unsupported(HttpMediaTypeNotSupportedException exception, HttpServletRequest request) {
-        return error(HttpStatus.UNSUPPORTED_MEDIA_TYPE, "UNSUPPORTED", "content type is not supported", request);
+    ResponseEntity<ApiError> unsupported() {
+        return error(HttpStatus.UNSUPPORTED_MEDIA_TYPE, "UNSUPPORTED", "content type is not supported");
     }
 
     @ExceptionHandler(NoResourceFoundException.class)
-    ResponseEntity<ApiError> missingEndpoint(NoResourceFoundException exception, HttpServletRequest request) {
-        return error(HttpStatus.NOT_FOUND, "NOT_FOUND", "resource not found", request);
+    ResponseEntity<ApiError> missingEndpoint() {
+        return error(HttpStatus.NOT_FOUND, "NOT_FOUND", "resource not found");
     }
 
     @ExceptionHandler(Exception.class)
-    ResponseEntity<ApiError> internal(Exception exception, HttpServletRequest request) {
-        String correlationId = correlationId(request);
+    ResponseEntity<ApiError> internal(Exception exception) {
+        String correlationId = CorrelationFilter.currentId();
         LOG.error("Unexpected error, correlationId={}", correlationId, exception);
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                 .body(new ApiError("INTERNAL", "unexpected error", correlationId));
     }
 
     @ExceptionHandler(org.springframework.security.core.AuthenticationException.class)
-    ResponseEntity<ApiError> badLogin(Exception exception, HttpServletRequest request) {
-        return error(HttpStatus.UNAUTHORIZED, "UNAUTHENTICATED", "bad username or password", request);
+    ResponseEntity<ApiError> badLogin() {
+        return error(HttpStatus.UNAUTHORIZED, "UNAUTHENTICATED", "bad username or password");
     }
 
     @ExceptionHandler(org.springframework.security.access.AccessDeniedException.class)
-    ResponseEntity<ApiError> forbidden(Exception exception, HttpServletRequest request) {
-        return error(HttpStatus.FORBIDDEN, "FORBIDDEN", "not allowed for your role", request);
+    ResponseEntity<ApiError> forbidden() {
+        return error(HttpStatus.FORBIDDEN, "FORBIDDEN", "not allowed for your role");
     }
 
     @ExceptionHandler(com.example.lostfound.domain.InvalidLostItemTransition.class)
-    ResponseEntity<ApiError> invalidTransition(Exception exception, HttpServletRequest request) {
-        return error(HttpStatus.CONFLICT, "INVALID_TRANSITION", "lost item cannot move to this status", request);
+    ResponseEntity<ApiError> invalidTransition() {
+        return error(HttpStatus.CONFLICT, "INVALID_TRANSITION", "lost item cannot move to this status");
     }
 
-    private ResponseEntity<ApiError> error(
-            HttpStatus status,
-            String code,
-            String message,
-            HttpServletRequest request
-    ) {
+    @ExceptionHandler(DownstreamUnavailable.class)
+    ResponseEntity<ApiError> downstreamUnavailable() {
+        LOG.info("downstream unavailable");
+        return error(HttpStatus.SERVICE_UNAVAILABLE, "DOWNSTREAM", "downstream unavailable");
+    }
+
+    @ExceptionHandler(DownstreamRejected.class)
+    ResponseEntity<ApiError> downstreamRejected() {
+        LOG.info("downstream rejected the request");
+        return error(HttpStatus.UNPROCESSABLE_ENTITY, "DOWNSTREAM_REJECTED",
+                "downstream rejected the request");
+    }
+
+    private ResponseEntity<ApiError> error(HttpStatus status, String code, String message) {
         return ResponseEntity.status(status)
-                .body(new ApiError(code, message, correlationId(request)));
-    }
-
-    private String correlationId(HttpServletRequest request) {
-        String header = request.getHeader("X-Correlation-Id");
-        return header == null || header.isBlank() ? UUID.randomUUID().toString() : header;
+                .body(new ApiError(code, message, CorrelationFilter.currentId()));
     }
 }

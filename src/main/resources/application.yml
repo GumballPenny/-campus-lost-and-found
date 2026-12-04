@@ -17,6 +17,7 @@ spring:
     out-of-order: false
 
 server:
+  port: ${PORT:8080}
   error:
     include-exception: false
     include-message: never
@@ -28,9 +29,16 @@ management:
     web:
       exposure:
         include: health,info
+        exclude: env,metrics,heapdump,beans,shutdown
   endpoint:
     health:
       show-details: never
+    env:
+      access: none
+    metrics:
+      access: none
+    heapdump:
+      access: none
   info:
     env:
       enabled: true
@@ -43,3 +51,7 @@ info:
 app:
   jwt:
     issuer: campus-lost-and-found
+
+logging:
+  pattern:
+    level: "%5p correlationId=%X{correlationId:-}"

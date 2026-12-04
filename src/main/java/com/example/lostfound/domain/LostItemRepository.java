@@ -10,6 +10,7 @@ public interface LostItemRepository {
     int count(LostItemKey key);
 
     Optional<LostItem> findById(LostItemId id);
+    Optional<LostItem> findByIdForUpdate(LostItemId id);
 
     boolean changeStatus(LostItemId id, LostItemStatus from, LostItemStatus to, String actor);
 

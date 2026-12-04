@@ -17,10 +17,11 @@ class MethodSecurityTest {
     @Autowired LostItemService service;
     @MockitoBean LostItemRepository repository;
     @MockitoBean LostItemRule rules;
+    @MockitoBean FoundItemCheck foundItemCheck;
     @Test @WithMockUser(roles="FINDER")
     void juniorCannotBypassController() {
         assertThrows(org.springframework.security.access.AccessDeniedException.class,
                 () -> service.markFound(LostItemId.newId(),"finder"));
-        verifyNoInteractions(repository,rules);
+        verifyNoInteractions(repository,rules,foundItemCheck);
     }
 }

@@ -66,7 +66,9 @@ public class LostItemController {
             @ApiResponse(responseCode = "401", description = "Valid token required"),
             @ApiResponse(responseCode = "403", description = "Custodian role required"),
             @ApiResponse(responseCode = "404", description = "Item not found"),
-            @ApiResponse(responseCode = "409", description = "Transition forbidden")
+            @ApiResponse(responseCode = "409", description = "Transition forbidden"),
+            @ApiResponse(responseCode = "422", description = "Downstream rejected the check"),
+            @ApiResponse(responseCode = "503", description = "Downstream unavailable, status unchanged")
     })
     @PostMapping("/{id}/found")
     public LostItemResponse markFound(@PathVariable UUID id,
