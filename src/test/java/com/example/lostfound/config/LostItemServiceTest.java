@@ -1,6 +1,7 @@
 package com.example.lostfound.config;
 
 import com.example.lostfound.domain.LostItemId;
+import com.example.lostfound.domain.FoundItemCheck;
 import com.example.lostfound.domain.LostItemKey;
 import com.example.lostfound.domain.LostItemRepository;
 import com.example.lostfound.domain.LostItemRule;
@@ -15,7 +16,7 @@ class LostItemServiceTest {
     void registerUsesMockedOutboundPort() {
         LostItemRule rules = mock(LostItemRule.class);
         LostItemRepository repository = mock(LostItemRepository.class);
-        LostItemService service = new LostItemService(rules, repository);
+        LostItemService service = new LostItemService(rules, repository, mock(FoundItemCheck.class));
         LostItemId id = LostItemId.newId();
         LostItemKey key = new LostItemKey("LF-1");
 

@@ -31,12 +31,14 @@ class ActuatorTest {
         assertTrue(health.getBody().contains("\"status\":\"UP\""));
 
         assertEquals(
-                HttpStatus.UNAUTHORIZED,
+                HttpStatus.NOT_FOUND,
                 rest.getForEntity("http://localhost:" + port + "/actuator/env", String.class).getStatusCode()
         );
         assertEquals(
-                HttpStatus.UNAUTHORIZED,
+                HttpStatus.NOT_FOUND,
                 rest.getForEntity("http://localhost:" + port + "/actuator/heapdump", String.class).getStatusCode()
         );
+        assertEquals(HttpStatus.NOT_FOUND,
+                rest.getForEntity("http://localhost:" + port + "/actuator/metrics", String.class).getStatusCode());
     }
 }

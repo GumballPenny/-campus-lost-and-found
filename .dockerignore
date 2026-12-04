@@ -1,0 +1,11 @@
+target
+**/target
+.git
+.idea
+*.iml
+.env
+.env.*
+.local
+.m2-cache
+**/*.md
+*.log

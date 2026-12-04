@@ -12,7 +12,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @WebMvcTest(AuthController.class)
 @ActiveProfiles("dev")
 @ContextConfiguration(classes={AuthController.class,ApiExceptionHandler.class})
-@Import({SecurityConfiguration.class,SecurityErrors.class,DevUsers.class,JwtConfiguration.class,TokenService.class})
+@Import({com.example.lostfound.config.CorrelationFilter.class,SecurityConfiguration.class,SecurityErrors.class,
+        DevUsers.class,JwtConfiguration.class,TokenService.class})
 class LoginContractTest {
     @Autowired MockMvc mvc;
     @Test void correctPasswordIssuesBearer() throws Exception {

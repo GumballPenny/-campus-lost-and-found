@@ -2,6 +2,7 @@ package com.example.lostfound.security;
 
 import com.example.lostfound.handler.*;
 import com.example.lostfound.config.LostItemUseCase;
+import com.example.lostfound.config.CorrelationFilter;
 import com.example.lostfound.domain.*;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,7 +22,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @WebMvcTest({LostItemController.class, MeController.class})
 @ContextConfiguration(classes={LostItemController.class,MeController.class,ApiExceptionHandler.class})
-@Import({SecurityConfiguration.class,SecurityErrors.class})
+@Import({CorrelationFilter.class,SecurityConfiguration.class,SecurityErrors.class})
 class SecurityContractTest {
     @Autowired MockMvc mvc;
     @MockitoBean LostItemUseCase service;
@@ -32,6 +33,7 @@ class SecurityContractTest {
         mvc.perform(get("/api/v1/lost-items/"+id).header("X-Correlation-Id","anonymous-check"))
                 .andExpect(status().isUnauthorized()).andExpect(jsonPath("$.code").value("UNAUTHENTICATED"))
                 .andExpect(jsonPath("$.message").value("valid token required"))
+                .andExpect(header().string("X-Correlation-Id", "anonymous-check"))
                 .andExpect(jsonPath("$.correlationId").value("anonymous-check"));
         verifyNoInteractions(service);
     }
@@ -41,6 +43,7 @@ class SecurityContractTest {
                         .with(jwt().authorities(new SimpleGrantedAuthority("ROLE_FINDER"))))
                 .andExpect(status().isForbidden()).andExpect(jsonPath("$.code").value("FORBIDDEN"))
                 .andExpect(jsonPath("$.message").value("not allowed for your role"))
+                .andExpect(header().string("X-Correlation-Id", "junior-check"))
                 .andExpect(jsonPath("$.correlationId").value("junior-check"));
         verifyNoInteractions(service);
     }
@@ -64,5 +67,32 @@ class SecurityContractTest {
         when(decoder.decode("broken")).thenThrow(new org.springframework.security.oauth2.jwt.BadJwtException("bad"));
         mvc.perform(get("/api/me").header("Authorization","Bearer broken"))
                 .andExpect(status().isUnauthorized()).andExpect(jsonPath("$.code").value("UNAUTHENTICATED"));
+    }
+
+    @org.junit.jupiter.params.ParameterizedTest
+    @org.junit.jupiter.params.provider.NullAndEmptySource
+    @org.junit.jupiter.params.provider.ValueSource(strings = {"campus with space"})
+    void missingOrInvalidIdIsGeneratedOnce(String supplied) throws Exception {
+        var request = get("/api/v1/lost-items/{id}", id);
+        if (supplied != null) {
+            request.header("X-Correlation-Id", supplied);
+        }
+        var response = mvc.perform(request).andExpect(status().isUnauthorized())
+                .andReturn().getResponse();
+        String generated = response.getHeader("X-Correlation-Id");
+        org.junit.jupiter.api.Assertions.assertEquals(generated, UUID.fromString(generated).toString());
+        org.skyscreamer.jsonassert.JSONAssert.assertEquals(
+                "{correlationId:'" + generated + "'}", response.getContentAsString(), false);
+    }
+
+    @Test void overlongIdIsReplacedOnValidationError() throws Exception {
+        var response = mvc.perform(get("/api/v1/lost-items/not-a-uuid")
+                        .header("X-Correlation-Id", "x".repeat(65))
+                        .with(jwt().authorities(new SimpleGrantedAuthority("ROLE_FINDER"))))
+                .andExpect(status().isBadRequest()).andReturn().getResponse();
+        String generated = response.getHeader("X-Correlation-Id");
+        org.junit.jupiter.api.Assertions.assertEquals(generated, UUID.fromString(generated).toString());
+        org.skyscreamer.jsonassert.JSONAssert.assertEquals(
+                "{correlationId:'" + generated + "'}", response.getContentAsString(), false);
     }
 }

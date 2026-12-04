@@ -1,6 +1,7 @@
 package com.example.lostfound.config;
 
 import com.example.lostfound.domain.DuplicateLostItem;
+import com.example.lostfound.domain.FoundItemCheck;
 import com.example.lostfound.domain.LostItem;
 import com.example.lostfound.domain.LostItemId;
 import com.example.lostfound.domain.LostItemKey;
@@ -19,10 +20,12 @@ import org.slf4j.LoggerFactory;
 public class LostItemService implements LostItemUseCase {
     private final LostItemRule rules;
     private final LostItemRepository repository;
+    private final FoundItemCheck foundItemCheck;
 
-    public LostItemService(LostItemRule rules, LostItemRepository repository) {
+    public LostItemService(LostItemRule rules, LostItemRepository repository, FoundItemCheck foundItemCheck) {
         this.rules = rules;
         this.repository = repository;
+        this.foundItemCheck = foundItemCheck;
     }
 
     public LostItemStatus move(LostItemStatus from, LostItemStatus to) {
@@ -53,13 +56,17 @@ public class LostItemService implements LostItemUseCase {
     @PreAuthorize("hasRole('CUSTODIAN')")
     @Transactional
     public LostItem markFound(LostItemId id, String actor) {
-        LostItem item = repository.findById(id)
+        LostItem item = repository.findByIdForUpdate(id)
                 .orElseThrow(() -> new LostItemNotFound(id.value().toString()));
+        if (item.status() == LostItemStatus.FOUND) {
+            return item;
+        }
         try {
             rules.check(item.status(), LostItemStatus.FOUND);
         } catch (IllegalStateException exception) {
             throw new InvalidLostItemTransition();
         }
+        foundItemCheck.verify(id);
         if (!repository.changeStatus(id, item.status(), LostItemStatus.FOUND, actor)) {
             throw new InvalidLostItemTransition();
         }
