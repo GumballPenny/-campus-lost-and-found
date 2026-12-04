@@ -135,8 +135,15 @@ Expect health 200 with {"status":"UP"}, env 404 and UID 10001.
 Stop a running IDE launch before using port 8080. Use the dev launch for the
 login and role demonstration. The prod container is for the delivery check.
 
+Verified on Windows Docker Desktop against a temporary PostgreSQL 18 instance
+running on the host. The container applied the unchanged Flyway V1 and V2.
+Health was 200, env/metrics/heapdump were 404, and the application had UID 10001.
+
 ## CI and defense
 
 GitHub Actions runs mvn -B -ntp verify on Temurin 21 with PostgreSQL 16.
+[Successful verify](https://github.com/GumballPenny/-campus-lost-and-found/actions/runs/47409951255)
+ran the application tests against the PostgreSQL service. The local isolated
+Maven verify passed 48 tests with no failures or skips.
 See [defense and Lab 4/5 audit](docs/DEFENSE_LABS_4_5_6_RU.md) and
 [the Rating 2 changelog](CHANGELOG.md).

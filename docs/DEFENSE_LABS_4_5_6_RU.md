@@ -24,6 +24,9 @@ REST-код Lab 4 опубликован в PR #2 вместе с Lab 5. В от
 возвращает существующую запись с 200 и не повторяет внешний вызов. Дубликат
 создания с тем же ключом по-прежнему даёт 409.
 
+Отдельный повторный локальный прогон ветки Lab 5 дал 35 успешных тестов.
+Текущая ветка Lab 6 дала 48. [Запуск verify с PostgreSQL 16 в Actions](https://github.com/GumballPenny/-campus-lost-and-found/actions/runs/47409951255).
+
 ## Запуск показа в IntelliJ
 
 Запустите PostgreSQL. В терминале IntelliJ из папки с `pom.xml`:
@@ -57,9 +60,9 @@ powershell -ExecutionPolicy Bypass -File scripts/demo-downstream.ps1 slow
    проверку запроса без токена и покажите `401`. Войдите как `custodian` и
    откройте сохранённый UUID.
 3. **Lab 6, сбой.** Под `custodian` нажмите «Найдено», пока заглушка в режиме
-   `slow`. Через две секунды API вернёт `503 DOWNSTREAM`. Перечитайте запись:
-   она `REPORTED`. Сопоставьте ID в блоке ответа, Network, выводе заглушки
-   и логе IntelliJ. В журнале заглушки один POST.
+   `slow`. Через две секунды API вернёт `503 DOWNSTREAM`. Сопоставьте ID в
+   блоке ответа, Network, выводе заглушки и логе IntelliJ. В журнале заглушки
+   один POST. Затем перечитайте запись и покажите сохранённый `REPORTED`.
 4. **Lab 6, отказ.** Остановите заглушку через Ctrl+C и запустите её с `reject`
    вместо `slow`. Та же кнопка вернёт `422 DOWNSTREAM_REJECTED`. После чтения
    того же UUID статус снова `REPORTED`.
@@ -73,6 +76,8 @@ powershell -ExecutionPolicy Bypass -File scripts/demo-downstream.ps1 slow
 на хосте. Выполните команды в [README](../README.md#docker-on-the-laptop). В
 другом терминале покажите `curl.exe -i http://localhost:8080/actuator/health`,
 `curl.exe -i http://localhost:8080/actuator/env` и `docker exec campus-lab6 id -u`.
+На проверенном локальном запуске получены 200 UP, 404 и UID 10001. Прогон
+использовал временную базу на Windows, чтобы не трогать существующие записи.
 Ожидается `200 {"status":"UP"}`, `404` и `10001`. `dev` нужен для учебного
 входа, `prod` используется для доказательства доставки контейнера.
 
