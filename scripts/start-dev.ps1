@@ -9,6 +9,13 @@ if (-not $env:DB_PASSWORD) {
     $env:DB_PASSWORD=[System.Net.NetworkCredential]::new('', $secure).Password
 }
 if (-not $env:DB_URL) { $env:DB_URL='jdbc:postgresql://localhost:5432/css' }
+if (-not $env:CSS_JWT_SECRET) {
+    $env:CSS_JWT_SECRET=[guid]::NewGuid().ToString('N')+[guid]::NewGuid().ToString('N')
+}
+if (-not $env:CSS_DEV_PASSWORD) {
+    $devPassword=Read-Host 'Password for local finder and custodian (input is hidden)' -AsSecureString
+    $env:CSS_DEV_PASSWORD=[System.Net.NetworkCredential]::new('', $devPassword).Password
+}
 $env:SPRING_PROFILES_ACTIVE='dev'
-Write-Output 'Starting Lab 5. Open http://localhost:8080/ when Started Application appears. Ctrl+C stops it.'
-& "$PSScriptRoot/maven.ps1" 'spring-boot:run'
+Write-Output 'Open http://localhost:8080/ when Started Application appears. Ctrl+C stops it.'
+& "$PSScriptRoot/maven.ps1" '-DskipTests' 'package' 'spring-boot:run'

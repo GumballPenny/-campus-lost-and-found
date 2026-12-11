@@ -30,3 +30,14 @@ jobs:
       - run: mvn -B -ntp verify
         env:
           SPRING_PROFILES_ACTIVE: dev
+  deploy:
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy the verified commit
+        env:
+          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: |
+          test -n "$RENDER_DEPLOY_HOOK_URL" || { echo "Configure the Render deploy hook secret."; exit 1; }
+          curl --fail --silent --output /dev/null --max-time 30 --get --data-urlencode "ref=$GITHUB_SHA" "$RENDER_DEPLOY_HOOK_URL"

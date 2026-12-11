@@ -26,8 +26,8 @@ try {
     $env:SPRING_PROFILES_ACTIVE='dev'
     $env:DB_URL="jdbc:postgresql://127.0.0.1:$port/campus_items"
     $env:DB_USERNAME='css'; $env:DB_PASSWORD='css'
-    & "$PSScriptRoot/maven.ps1" '-q' 'verify'
-    Write-Output 'PASS: items service tests passed in isolated PostgreSQL. Existing css database was not used.'
+    & "$PSScriptRoot/maven.ps1" '-q' 'clean' 'verify'
+    Write-Output 'PASS: both modules passed Maven verify with isolated PostgreSQL.'
 } finally {
     if ($started) { & "$pgBin/pg_ctl.exe" -D $data -m fast -w stop }
 }
