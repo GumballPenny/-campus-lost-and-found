@@ -1,5 +1,7 @@
 package com.example.lostfound.domain;
 
+import com.example.lostfound.domain.LostItem.LostItemStatus;
+import com.example.lostfound.domain.LostItem.ReturnedItemIsFinalRule;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;

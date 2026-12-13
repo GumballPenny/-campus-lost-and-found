@@ -4,6 +4,8 @@
 
 Бюро находок кампуса. Пользователь регистрирует потерянную вещь и отслеживает её статус.
 
+Задачи команды ведутся на [доске Campus Lost & Found в Jira](https://diplom-narxoz1928374.atlassian.net/jira/software/projects/CSS/boards/2).
+
 ## Core item
 
 Вещь имеет UUID, уникальный бизнес-ключ, название и статус. FINDER создаёт и читает заявки. CUSTODIAN подтверждает находку.

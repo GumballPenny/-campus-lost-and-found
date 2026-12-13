@@ -1,6 +1,11 @@
 package com.example.lostfound.persistence;
 
-import com.example.lostfound.domain.*;
+import com.example.lostfound.domain.LostItem.FoundItemRepository;
+import com.example.lostfound.domain.LostItem;
+import com.example.lostfound.domain.LostItem.LostItemId;
+import com.example.lostfound.domain.LostItem.LostItemKey;
+import com.example.lostfound.domain.LostItem.LostItemRepository;
+import com.example.lostfound.domain.LostItem.LostItemStatus;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.LockModeType;
 import java.util.Optional;

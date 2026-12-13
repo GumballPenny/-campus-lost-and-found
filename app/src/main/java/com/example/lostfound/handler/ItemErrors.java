@@ -1,6 +1,10 @@
 package com.example.lostfound.handler;
 
-import com.example.lostfound.domain.*;
+import com.example.lostfound.domain.LostItem.DownstreamRejected;
+import com.example.lostfound.domain.LostItem.DownstreamUnavailable;
+import com.example.lostfound.domain.LostItem.DuplicateLostItem;
+import com.example.lostfound.domain.LostItem.InvalidLostItemTransition;
+import com.example.lostfound.domain.LostItem.LostItemNotFound;
 import com.example.lostfound.dto.ApiDtos.ApiError;
 import org.slf4j.LoggerFactory;
 import org.springframework.core.annotation.Order;

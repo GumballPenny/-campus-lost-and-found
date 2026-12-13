@@ -5,4 +5,6 @@
 - Lab 6 Integration: required external check before REPORTED → FOUND. Failure returns 503 or 422 and leaves the item unchanged. Completed transitions do not make another outbound POST.
 - Observability: one correlation ID across requests, responses, errors, the downstream POST and the log; internal HTTP client metrics.
 - Delivery: non-root Java 21 image, local health 200 with host PostgreSQL, and GitHub Actions Maven verify against PostgreSQL 16.
+- Consolidated the domain types in `LostItem.java`. The local PostgreSQL verification passed all 48 tests.
+- Added a Render Blueprint for the Docker service and PostgreSQL.
 - Frozen: bug fixes only until the defense.

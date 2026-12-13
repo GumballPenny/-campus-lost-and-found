@@ -1,6 +1,11 @@
 package com.example.lostfound.config;
 
-import com.example.lostfound.domain.*;
+import com.example.lostfound.domain.LostItem.FoundItemCheck;
+import com.example.lostfound.domain.LostItem.InvalidLostItemTransition;
+import com.example.lostfound.domain.LostItem;
+import com.example.lostfound.domain.LostItem.LostItemId;
+import com.example.lostfound.domain.LostItem.LostItemKey;
+import com.example.lostfound.domain.LostItem.LostItemStatus;
 import com.example.lostfound.persistence.LostItemJpa;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

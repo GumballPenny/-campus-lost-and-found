@@ -1,10 +1,10 @@
 package com.example.lostfound.config;
 
 import com.example.lostfound.domain.LostItem;
-import com.example.lostfound.domain.LostItemId;
-import com.example.lostfound.domain.LostItemKey;
-import com.example.lostfound.domain.LostItemRepository;
-import com.example.lostfound.domain.LostItemStatus;
+import com.example.lostfound.domain.LostItem.LostItemId;
+import com.example.lostfound.domain.LostItem.LostItemKey;
+import com.example.lostfound.domain.LostItem.LostItemRepository;
+import com.example.lostfound.domain.LostItem.LostItemStatus;
 import org.junit.jupiter.api.Test;
 
 import static org.mockito.Mockito.mock;

@@ -1,6 +1,6 @@
 package com.example.lostfound;
 
-import com.example.lostfound.domain.LostItemId;
+import com.example.lostfound.domain.LostItem.LostItemId;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;

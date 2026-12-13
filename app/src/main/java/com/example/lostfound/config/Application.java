@@ -1,9 +1,9 @@
 package com.example.lostfound.config;
 
-import com.example.lostfound.domain.CompositeLostItemRule;
-import com.example.lostfound.domain.LostItemRule;
-import com.example.lostfound.domain.ReturnedItemIsFinalRule;
-import com.example.lostfound.domain.TransitionRule;
+import com.example.lostfound.domain.LostItem.CompositeLostItemRule;
+import com.example.lostfound.domain.LostItem.LostItemRule;
+import com.example.lostfound.domain.LostItem.ReturnedItemIsFinalRule;
+import com.example.lostfound.domain.LostItem.TransitionRule;
 import io.swagger.v3.oas.models.Components;
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.security.SecurityRequirement;

@@ -1,6 +1,9 @@
 package com.example.lostfound.persistence;
 
-import com.example.lostfound.domain.*;
+import com.example.lostfound.domain.LostItem;
+import com.example.lostfound.domain.LostItem.LostItemId;
+import com.example.lostfound.domain.LostItem.LostItemKey;
+import com.example.lostfound.domain.LostItem.LostItemStatus;
 import jakarta.persistence.*;
 import java.util.UUID;
 

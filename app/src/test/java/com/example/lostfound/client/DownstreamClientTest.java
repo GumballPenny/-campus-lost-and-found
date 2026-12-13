@@ -1,9 +1,9 @@
 package com.example.lostfound.client;
 
 import com.example.lostfound.config.CorrelationFilter;
-import com.example.lostfound.domain.DownstreamRejected;
-import com.example.lostfound.domain.DownstreamUnavailable;
-import com.example.lostfound.domain.LostItemId;
+import com.example.lostfound.domain.LostItem.DownstreamRejected;
+import com.example.lostfound.domain.LostItem.DownstreamUnavailable;
+import com.example.lostfound.domain.LostItem.LostItemId;
 import com.example.lostfound.support.DownstreamStub;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;

@@ -1,6 +1,9 @@
 package com.example.lostfound.security;
 import com.example.lostfound.config.FoundItemService;
-import com.example.lostfound.domain.*;
+import com.example.lostfound.domain.LostItem.FoundItemCheck;
+import com.example.lostfound.domain.LostItem.FoundItemRepository;
+import com.example.lostfound.domain.LostItem.LostItemId;
+import com.example.lostfound.domain.LostItem.LostItemRule;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Configuration;

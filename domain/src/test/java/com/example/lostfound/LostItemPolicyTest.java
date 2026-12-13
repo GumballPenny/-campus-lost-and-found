@@ -1,7 +1,7 @@
 package com.example.lostfound;
 
-import com.example.lostfound.domain.LostItemPolicy;
-import com.example.lostfound.domain.LostItemStatus;
+import com.example.lostfound.domain.LostItem.LostItemPolicy;
+import com.example.lostfound.domain.LostItem.LostItemStatus;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 

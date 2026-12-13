@@ -2,7 +2,8 @@ package com.example.lostfound.handler;
 
 import com.example.lostfound.config.FoundItemService;
 import com.example.lostfound.config.LostItemService;
-import com.example.lostfound.domain.*;
+import com.example.lostfound.domain.LostItem.LostItemId;
+import com.example.lostfound.domain.LostItem.LostItemKey;
 import com.example.lostfound.dto.ApiDtos.CreateLostItemRequest;
 import com.example.lostfound.dto.ApiDtos.LostItemResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;

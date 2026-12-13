@@ -1,10 +1,16 @@
 package com.example.lostfound.config;
 
-import com.example.lostfound.domain.*;
+import com.example.lostfound.domain.LostItem.FoundItemCheck;
+import com.example.lostfound.domain.LostItem.FoundItemRepository;
+import com.example.lostfound.domain.LostItem.InvalidLostItemTransition;
+import com.example.lostfound.domain.LostItem;
+import com.example.lostfound.domain.LostItem.LostItemId;
+import com.example.lostfound.domain.LostItem.LostItemNotFound;
+import com.example.lostfound.domain.LostItem.LostItemRule;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import static com.example.lostfound.domain.LostItemStatus.FOUND;
+import static com.example.lostfound.domain.LostItem.LostItemStatus.FOUND;
 
 @Service
 public class FoundItemService {

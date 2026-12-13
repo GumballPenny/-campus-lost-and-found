@@ -2,10 +2,10 @@ package com.example.lostfound.persistence;
 
 import com.example.lostfound.config.Application;
 import com.example.lostfound.config.LostItemService;
-import com.example.lostfound.domain.DuplicateLostItem;
-import com.example.lostfound.domain.LostItemId;
-import com.example.lostfound.domain.LostItemKey;
-import com.example.lostfound.domain.LostItemRepository;
+import com.example.lostfound.domain.LostItem.DuplicateLostItem;
+import com.example.lostfound.domain.LostItem.LostItemId;
+import com.example.lostfound.domain.LostItem.LostItemKey;
+import com.example.lostfound.domain.LostItem.LostItemRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
