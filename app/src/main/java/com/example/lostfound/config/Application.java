@@ -1,5 +1,6 @@
 package com.example.lostfound.config;
 
+import com.example.lostfound.client.DownstreamProperties;
 import com.example.lostfound.domain.LostItem.CompositeLostItemRule;
 import com.example.lostfound.domain.LostItem.LostItemRule;
 import com.example.lostfound.domain.LostItem.ReturnedItemIsFinalRule;
@@ -12,10 +13,12 @@ import java.util.List;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.autoconfigure.domain.EntityScan;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 
 @SpringBootApplication(scanBasePackages = "com.example.lostfound")
 @EntityScan("com.example.lostfound.persistence")
+@EnableConfigurationProperties(DownstreamProperties.class)
 public class Application {
     public static void main(String[] args) {
         SpringApplication.run(Application.class, args);

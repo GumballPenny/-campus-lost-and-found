@@ -2,7 +2,6 @@ package com.example.lostfound.security;
 
 import com.example.lostfound.handler.ApiExceptionHandler;
 import com.example.lostfound.handler.AuthController;
-import com.example.lostfound.handler.RequestErrors;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
@@ -14,9 +13,9 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 @WebMvcTest(AuthController.class)
 @ActiveProfiles("dev")
-@ContextConfiguration(classes = {AuthController.class, ApiExceptionHandler.class, RequestErrors.class})
+@ContextConfiguration(classes = {AuthController.class, ApiExceptionHandler.class})
 @Import({com.example.lostfound.config.CorrelationFilter.class,SecurityConfiguration.class,SecurityErrors.class,
-        UserAccounts.class, JwtConfiguration.class, TokenService.class})
+        AuthConfiguration.class, TokenService.class})
 class LoginContractTest {
     @Autowired MockMvc mvc;
     @Test void correctPasswordIssuesBearer() throws Exception {
