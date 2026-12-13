@@ -92,7 +92,9 @@ docker build -t campus-lost-and-found .
 
 При подключении GitHub Actions установи Auto-Deploy в Off. URL deploy hook передаётся только через секрет `RENDER_DEPLOY_HOOK_URL`. Workflow запускает деплой проверенного коммита только при push в `main` после успешного Maven verify. [Настройка Render](https://render.com/docs/deploy-hooks)
 
-Публичный URL и дата создания PostgreSQL заполняются после размещения.
+- [Публичный сайт Campus Lost & Found](https://campus-lost-and-found-0iwj.onrender.com/)
+- [Проверка состояния API](https://campus-lost-and-found-0iwj.onrender.com/actuator/health)
+- PostgreSQL на Render создана 14 декабря 2026 года в 03:09 (UTC+05:00).
 
 ## Rating 2
 
