@@ -37,8 +37,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @WebMvcTest(LostItemController.class)
-@ContextConfiguration(classes = {LostItemController.class, ApiExceptionHandler.class,
-        RequestErrors.class, ItemErrors.class})
+@ContextConfiguration(classes = {LostItemController.class, ApiExceptionHandler.class})
 @Import({CorrelationFilter.class, SecurityConfiguration.class, SecurityErrors.class})
 class LostItemControllerTest {
     @MockitoBean

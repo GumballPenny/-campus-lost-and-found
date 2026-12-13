@@ -1,5 +1,6 @@
 package com.example.lostfound.security;
 
+import com.example.lostfound.security.AuthConfiguration.JwtProperties;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.oauth2.jose.jws.MacAlgorithm;
 import org.springframework.security.oauth2.jwt.*;

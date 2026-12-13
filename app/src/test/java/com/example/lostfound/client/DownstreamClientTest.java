@@ -57,7 +57,7 @@ class DownstreamClientTest {
     }
 
     private DownstreamClient create(DownstreamStub stub, Duration timeout) {
-        return DownstreamConfiguration.createClient(RestClient.builder(),
+        return new DownstreamClient(RestClient.builder(),
                 new DownstreamProperties(stub.baseUrl(), timeout));
     }
 }

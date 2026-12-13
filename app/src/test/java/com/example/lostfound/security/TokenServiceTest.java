@@ -1,5 +1,6 @@
 package com.example.lostfound.security;
 
+import com.example.lostfound.security.AuthConfiguration.JwtProperties;
 import org.junit.jupiter.api.Test;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -10,7 +11,7 @@ class TokenServiceTest {
     private final JwtProperties properties=new JwtProperties(
             "test-only-secret-with-at-least-thirty-two-bytes","campus-lost-and-found");
     @Test void signsAndDecodesHs256() {
-        var configuration=new JwtConfiguration();
+        var configuration=new AuthConfiguration();
         var service=new TokenService(configuration.jwtEncoder(properties),properties);
         String value=service.issue(new UsernamePasswordAuthenticationToken("finder",null,
                 List.of(new SimpleGrantedAuthority("ROLE_FINDER"))));
@@ -24,7 +25,7 @@ class TokenServiceTest {
         assertNull(token.getClaim("password"));
     }
     @Test void rejectsWrongIssuerAndShortSecret() {
-        var configuration=new JwtConfiguration();
+        var configuration=new AuthConfiguration();
         var token=new TokenService(configuration.jwtEncoder(properties),properties)
                 .issue(new UsernamePasswordAuthenticationToken("finder",null,List.of()));
         var other=new JwtProperties(properties.secret(),"other-product");

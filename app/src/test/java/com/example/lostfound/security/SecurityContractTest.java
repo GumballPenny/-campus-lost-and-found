@@ -27,7 +27,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @WebMvcTest({LostItemController.class, AuthController.class})
 @ContextConfiguration(classes = {LostItemController.class, AuthController.class,
-        ApiExceptionHandler.class, RequestErrors.class})
+        ApiExceptionHandler.class})
 @Import({CorrelationFilter.class,SecurityConfiguration.class,SecurityErrors.class})
 class SecurityContractTest {
     @Autowired MockMvc mvc;
